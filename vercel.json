@@ -1,5 +1,8 @@
 {
   "routes": [
+    { "src": "/viewer(/.*)?",        "headers": { "X-Robots-Tag": "noindex, nofollow" }, "continue": true },
+    { "src": "/viewer",              "status": 308, "headers": { "Location": "/viewer/" } },
+    { "src": "/viewer/",             "dest": "/viewer/index.html" },
     { "src": "/projects",            "dest": "/projects.html" },
     { "src": "/industrial",          "dest": "/industrial.html" },
     { "src": "/interiordesign",      "dest": "/interiordesign.html" },

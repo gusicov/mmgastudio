@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202724"><title>Residential Explorer</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="app" aria-label="Interactive architectural viewer">
+<div id="viewport"><div id="scene"><img id="photo" src="assets/apartment.jpg" alt="Development overview" draggable="false"><svg id="outlines" viewBox="0 0 1000 558" preserveAspectRatio="none" aria-label="Interactive areas"></svg></div></div>
+<svg id="leaders" aria-hidden="true"></svg><div id="markers"></div>
+<button id="back" class="back surface" hidden title="Return to overview"><span data-icon="back"></span>Overview</button>
+<div id="loading" hidden role="status">Loading view…</div>
+<aside id="detail" class="surface" hidden aria-live="polite"></aside>
+<section id="view-panel" class="surface" hidden aria-label="Choose a viewpoint"><div class="panel-head"><span>Viewpoints</span><button id="close-views" class="icon-button" aria-label="Close viewpoints" data-icon="close"></button></div><nav id="views" aria-label="Viewpoints"></nav></section>
+<div class="bottom"><div class="context"><span class="context-dot"></span><span id="hint">Select an area to explore</span></div><div class="toolbar surface" role="toolbar" aria-label="Viewer controls">
+<button id="prev" class="icon-button" aria-label="Previous viewpoint" title="Previous viewpoint" data-icon="left"></button>
+<button id="view-toggle" class="view-toggle" aria-label="Choose viewpoint" aria-expanded="false" aria-controls="view-panel"><span id="view-number">01</span><span id="view-name">Overview</span><span data-icon="grid"></span></button>
+<button id="next" class="icon-button" aria-label="Next viewpoint" title="Next viewpoint" data-icon="right"></button><span class="separator"></span>
+<button id="toggle" class="icon-button" aria-label="Show interactive areas" aria-pressed="true" title="Show / hide interactive areas" data-icon="layers"></button><span class="separator"></span>
+<button id="fullscreen" class="icon-button" aria-label="Enter fullscreen" title="Fullscreen" data-icon="fullscreen"></button>
+</div></div>
+</main><script src="app.js"></script></body></html>
