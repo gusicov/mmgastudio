@@ -428,6 +428,7 @@ function loadCubeTexture(faceUrls, mirrorSet, onLoad, onError) {
     if (failed) return;
     if (--pending === 0) {
       const tex = new THREE.CubeTexture(images);
+      tex.encoding = THREE.sRGBEncoding; // keep the render colours true
       tex.needsUpdate = true;
       onLoad(tex);
     }

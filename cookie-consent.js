@@ -69,6 +69,7 @@
       '@media (max-width:640px){' +
       '#mmga-cookie-banner{padding:20px 20px 24px;}' +
       '#mmga-cookie-banner .mmga-cc-inner{flex-direction:column;align-items:stretch;gap:18px;}' +
+      '#mmga-cookie-banner .mmga-cc-text{flex:0 0 auto;}' +
       '#mmga-cookie-banner .mmga-cc-actions{justify-content:stretch;}' +
       '#mmga-cookie-banner .mmga-cc-actions button{flex:1 1 auto;}' +
       '}';
