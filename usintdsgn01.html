@@ -32,8 +32,15 @@
     #loading .bar { width: 100%; height: 100%; background: #c29a5b; transform: scaleX(0.04); transform-origin: left; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
 
     /* ── Fade ── */
-    #fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 200; transition: opacity 0.22s ease; }
-    #fade.in { opacity: 1; pointer-events: auto; }
+    /* Room change: the current room stays visible, dimmed, behind a progress ring */
+    #fade { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); opacity: 0; pointer-events: none; z-index: 40; transition: opacity 0.3s ease; }
+    #fade.in { opacity: 1; }
+    #ring { width: 60px; height: 60px; animation: ring-turn 1.4s linear infinite; animation-play-state: paused; }
+    #fade.in #ring { animation-play-state: running; }
+    #ring circle { fill: none; stroke-width: 3; stroke: rgba(255,255,255,0.25); }
+    #ring .arc { stroke: #fff; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 90; }
+    #fade.in #ring .arc { transition: stroke-dashoffset 0.35s ease-out; }
+    @keyframes ring-turn { to { transform: rotate(360deg); } }
 
     /* ── Logo ── */
     #logo {
@@ -177,7 +184,12 @@
   </a-entity>
 </a-scene>
 
-<div id="fade"></div>
+<div id="fade" role="status" aria-label="Loading room">
+  <svg id="ring" viewBox="0 0 60 60" aria-hidden="true">
+    <circle cx="30" cy="30" r="27" />
+    <circle class="arc" cx="30" cy="30" r="27" pathLength="100" />
+  </svg>
+</div>
 
 <div id="logo">
   <img src="brand_assets/logout 4.png" alt="MMGA Studio" />
@@ -242,11 +254,13 @@ const errorEl   = document.getElementById('error-msg');
 
 /* ── Loading screen ── */
 const loadBar = document.getElementById('load-bar');
+const ringArc = document.querySelector('#ring .arc');
 const MIN_WELCOME_MS = 2200;   // long enough to read the greeting
 let facesLoaded = 0;
 function loadProgress() {
   facesLoaded = Math.min(facesLoaded + 1, 6);
   loadBar.style.transform = `scaleX(${0.1 + 0.9 * facesLoaded / 6})`;
+  ringArc.style.strokeDashoffset = 90 - 90 * facesLoaded / 6;
 }
 function hideLoading() {
   if (loadingEl.classList.contains('hidden')) return;
@@ -530,17 +544,21 @@ function goToRoom(index, instant) {
     updateNav(index);
     loadCubeTexture(faces, mirrorSet,
       (cubeTexture) => {
+        const previous = sceneEl.object3D.background;
         sceneEl.object3D.background = cubeTexture;
+        if (previous && previous.isTexture) previous.dispose();   // free phone memory
         currentIndex = index;
         buildHotspots(index);
-        requestAnimationFrame(() => {
+        // Two frames: the new room is on screen before the ring goes away
+        requestAnimationFrame(() => requestAnimationFrame(() => {
           fade.classList.remove('in');
           setTimeout(() => { isTransitioning = false; }, 260);
-        });
+        }));
         hideLoading();
       },
       () => {
-        showError('Could not load panorama.');
+        showError('This room did not load. Check your connection and try again.');
+        if (currentIndex >= 0) { updateNav(currentIndex); buildHotspots(currentIndex); }
         isTransitioning = false;
         fade.classList.remove('in');
         hideLoading();
@@ -549,8 +567,10 @@ function goToRoom(index, instant) {
   };
 
   clearHotspots();
-  fade.classList.add('in');
-  setTimeout(doLoad, instant ? 80 : 220);
+  facesLoaded = 0;
+  ringArc.style.strokeDashoffset = 90;
+  if (!instant) fade.classList.add('in');   // the first room uses the welcome screen
+  doLoad();
 }
 
 /* ── Finger look: one finger moves the view both ways ── */
