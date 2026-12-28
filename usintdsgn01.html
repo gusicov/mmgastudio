@@ -5,23 +5,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>Interior Design VR Walkthrough — MMGA Studio</title>
-  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <meta name="theme-color" content="#17332a" />
+  <link rel="preload" as="script" href="https://aframe.io/releases/1.4.0/aframe.min.js" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="https://qhrenderpicoss.kujiale.com/r/2026/12/23/L3D917S57ENDOY2TS7YUWIKCKLUFX7RQG2Y8.0_12000x2000.jpg_l" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="https://qhrenderpicoss.kujiale.com/r/2026/12/23/L3D917S57ENDOY2TS7YUWIKCKLUFX7RQG2Y8.0_12000x2000.jpg_r" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="https://qhrenderpicoss.kujiale.com/r/2026/12/23/L3D917S57ENDOY2TS7YUWIKCKLUFX7RQG2Y8.0_12000x2000.jpg_u" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="https://qhrenderpicoss.kujiale.com/r/2026/12/23/L3D917S57ENDOY2TS7YUWIKCKLUFX7RQG2Y8.0_12000x2000.jpg_d" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="https://qhrenderpicoss.kujiale.com/r/2026/12/23/L3D917S57ENDOY2TS7YUWIKCKLUFX7RQG2Y8.0_12000x2000.jpg_b" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="https://qhrenderpicoss.kujiale.com/r/2026/12/23/L3D917S57ENDOY2TS7YUWIKCKLUFX7RQG2Y8.0_12000x2000.jpg_f" />
   <style>
+    @font-face { font-family: 'Marcellus Welcome'; src: url(data:font/woff2;base64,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) format('woff2'); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #17332a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
     canvas.a-canvas { display: block !important; }
 
     /* ── Loading ── */
     #loading {
-      position: fixed; inset: 0; background: #000;
-      display: flex; align-items: center; justify-content: center; gap: 5px;
-      z-index: 300; transition: opacity 0.6s ease;
+      position: fixed; inset: 0; background: #17332a; color: #f1ece2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 2000; transition: opacity 0.8s ease;
     }
     #loading.hidden { opacity: 0; pointer-events: none; }
-    .dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.3); animation: p 1.2s ease-in-out infinite; }
-    .dot:nth-child(2) { animation-delay: 0.18s; }
-    .dot:nth-child(3) { animation-delay: 0.36s; }
-    @keyframes p { 0%,100%{opacity:.1;transform:scale(.5)} 50%{opacity:.7;transform:scale(1)} }
+    #loading img { width: 92px; height: auto; filter: brightness(0) invert(1); opacity: 0.9; margin-bottom: 44px; }
+    #loading p { font-family: 'Marcellus Welcome', Georgia, serif; font-size: clamp(34px, 9.5vw, 60px); line-height: 1.15; letter-spacing: -0.01em; text-align: center; padding: 0 24px; }
+    #loading .track { width: 168px; height: 2px; margin-top: 36px; background: rgba(241,236,226,0.18); overflow: hidden; }
+    #loading .bar { width: 100%; height: 100%; background: #c29a5b; transform: scaleX(0.04); transform-origin: left; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
 
     /* ── Fade ── */
     #fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 200; transition: opacity 0.22s ease; }
@@ -53,6 +61,9 @@
     }
     #vr-btn:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.4); color: #fff; }
     #vr-btn:active { transform: scale(0.94); }
+    #vr-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    #vr-btn[aria-pressed="true"] { background: #f1ece2; border-color: #f1ece2; color: #17332a; }
+    canvas.a-canvas { touch-action: none; }
     #vr-btn svg { width: 26px; height: 26px; }
 
     /* ── Hint ── */
@@ -61,9 +72,10 @@
       font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
       color: rgba(255,255,255,0.2);
       z-index: 50; pointer-events: none;
-      animation: hf 3.5s ease-in-out 2s forwards;
+      opacity: 0;
       white-space: nowrap;
     }
+    body.ready #hint { animation: hf 4.5s ease-in-out 0.8s forwards; }
     @keyframes hf { 0%{opacity:1} 65%{opacity:1} 100%{opacity:0} }
 
     /* ── Bottom nav wrapper ── */
@@ -133,33 +145,37 @@
       background: rgba(160,25,25,0.82); backdrop-filter: blur(8px);
       color: #fff; font-size: 10.5px; letter-spacing: 0.06em;
       padding: 7px 14px; border-radius: 5px;
-      display: none; z-index: 100; white-space: nowrap;
+      display: none; z-index: 100; width: max-content; max-width: calc(100vw - 32px); text-align: center; line-height: 1.5;
     }
   </style>
 </head>
 <body>
 
+<!-- Loader comes before A-Frame so it paints while the scripts download -->
+<div id="loading" role="status">
+  <img src="brand_assets/logout 4.png" alt="MMGA Studio" />
+  <p>Welcome, Sharad</p>
+  <div class="track"><div class="bar" id="load-bar"></div></div>
+</div>
+
+<script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+
 <a-scene
   id="vr-scene"
   vr-mode-ui="enabled: false"
+  device-orientation-permission-ui="enabled: false"
   loading-screen="enabled: false"
   renderer="colorManagement: true; highRefreshRate: true; antialias: true; logarithmicDepthBuffer: false"
   background="color: #000">
   <a-entity id="rig">
     <a-camera
       id="cam"
-      look-controls="touchEnabled: true; magicWindowTrackingEnabled: true; reverseMouseDrag: true"
+      look-controls="touchEnabled: false; magicWindowTrackingEnabled: false; reverseMouseDrag: true"
       wasd-controls="enabled: false"
       fov="75" near="0.1" far="10000">
     </a-camera>
   </a-entity>
 </a-scene>
-
-<div id="loading">
-  <div class="dot"></div>
-  <div class="dot"></div>
-  <div class="dot"></div>
-</div>
 
 <div id="fade"></div>
 
@@ -167,7 +183,7 @@
   <img src="brand_assets/logout 4.png" alt="MMGA Studio" />
 </div>
 
-<button id="vr-btn" title="Enter VR">
+<button id="vr-btn" title="Enter VR" aria-label="Enter VR">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
     <rect x="2" y="8" width="20" height="12" rx="3"/>
     <circle cx="8.5" cy="14" r="2.2" fill="currentColor" stroke="none"/>
@@ -223,6 +239,22 @@ const roomLabel = document.getElementById('room-label');
 const navBar    = document.getElementById('nav-bar');
 const vrBtn     = document.getElementById('vr-btn');
 const errorEl   = document.getElementById('error-msg');
+
+/* ── Loading screen ── */
+const loadBar = document.getElementById('load-bar');
+const MIN_WELCOME_MS = 2200;   // long enough to read the greeting
+let facesLoaded = 0;
+function loadProgress() {
+  facesLoaded = Math.min(facesLoaded + 1, 6);
+  loadBar.style.transform = `scaleX(${0.1 + 0.9 * facesLoaded / 6})`;
+}
+function hideLoading() {
+  if (loadingEl.classList.contains('hidden')) return;
+  setTimeout(() => {
+    loadingEl.classList.add('hidden');
+    document.body.classList.add('ready');
+  }, Math.max(150, MIN_WELCOME_MS - performance.now()));
+}
 
 /* ── Hotspot canvas texture — solid circle, reads on any background ── */
 function makeHotspotCanvas(name, hovered) {
@@ -412,6 +444,7 @@ function loadCubeTexture(faceUrls, mirrorSet, onLoad, onError) {
 
   function tryFinish() {
     if (failed) return;
+    loadProgress();
     if (--pending === 0) {
       const tex = new THREE.CubeTexture(images);
       tex.encoding = THREE.sRGBEncoding; // keep the render colours true
@@ -504,15 +537,13 @@ function goToRoom(index, instant) {
           fade.classList.remove('in');
           setTimeout(() => { isTransitioning = false; }, 260);
         });
-        if (loadingEl && !loadingEl.classList.contains('hidden')) {
-          setTimeout(() => loadingEl.classList.add('hidden'), 100);
-        }
+        hideLoading();
       },
       () => {
         showError('Could not load panorama.');
         isTransitioning = false;
         fade.classList.remove('in');
-        if (loadingEl) loadingEl.classList.add('hidden');
+        hideLoading();
       }
     );
   };
@@ -522,7 +553,90 @@ function goToRoom(index, instant) {
   setTimeout(doLoad, instant ? 80 : 220);
 }
 
+/* ── Finger look: one finger moves the view both ways ── */
+const lookControls = () => document.getElementById('cam').components['look-controls'];
+const TOUCH_SPEED = 1.8;
+let touchPt = null;
+sceneEl.addEventListener('loaded', () => {
+  const canvas = sceneEl.canvas;
+  canvas.addEventListener('touchstart', e => {
+    touchPt = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (!touchPt || e.touches.length !== 1) return;
+    const t = e.touches[0], lc = lookControls();
+    const k = TOUCH_SPEED * THREE.MathUtils.degToRad(sceneEl.camera.fov) / canvas.clientHeight;
+    lc.yawObject.rotation.y += (t.clientX - touchPt.x) * k;
+    // With sensors on, tilting the phone decides up and down
+    if (!motionOn) {
+      lc.pitchObject.rotation.x = THREE.MathUtils.clamp(
+        lc.pitchObject.rotation.x + (t.clientY - touchPt.y) * k, -Math.PI / 2, Math.PI / 2);
+    }
+    touchPt = { x: t.clientX, y: t.clientY };
+  }, { passive: true });
+  canvas.addEventListener('touchend', () => { touchPt = null; });
+  canvas.addEventListener('touchcancel', () => { touchPt = null; });
+});
+
+/* ── Phone motion sensors: off until the VR button is pressed ── */
+const device = AFRAME.utils.device;
+const isPhone = (device.isMobile() || device.isMobileDeviceRequestingDesktopSite()) && !device.isMobileVR();
+let motionOn = false, motionPending = false;
+if (isPhone) {
+  vrBtn.title = 'Look around by moving your phone';
+  vrBtn.setAttribute('aria-label', vrBtn.title);
+  vrBtn.setAttribute('aria-pressed', 'false');
+}
+
+async function startMotion() {
+  if (motionPending) return;
+  motionPending = true;
+  try {
+    // iOS only shows its prompt when this is called directly from the tap
+    if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) {
+      const answer = await DeviceOrientationEvent.requestPermission();
+      if (answer !== 'granted') {
+        showError('Motion access is off. Close this tab, reopen the link and tap the VR button to allow it.');
+        return;
+      }
+    }
+    const lc = lookControls();
+    lc.magicWindowControls.disconnect();
+    lc.magicWindowControls.connect();
+    lc.magicWindowControls.enabled = false;
+    // Wait for a real reading so the view does not jump
+    const hasReading = await new Promise(resolve => {
+      const done = ok => { clearTimeout(timer); window.removeEventListener('deviceorientation', onRead); resolve(ok); };
+      const onRead = e => { if (e.beta !== null) done(true); };
+      const timer = setTimeout(() => done(false), 2000);
+      window.addEventListener('deviceorientation', onRead);
+    });
+    if (!hasReading) { showError('No motion sensor found on this device. Drag to look around.'); return; }
+    lc.previousMagicWindowYaw = 0;
+    lc.pitchObject.rotation.x = 0;
+    document.getElementById('cam').setAttribute('look-controls', 'magicWindowTrackingEnabled', true);
+    motionOn = true;
+    vrBtn.setAttribute('aria-pressed', 'true');
+  } catch (err) {
+    showError('Motion sensors could not start. Drag to look around.');
+  } finally {
+    motionPending = false;
+  }
+}
+
+function stopMotion() {
+  const lc = lookControls();
+  // Keep looking at the same spot after the sensors stop
+  const { x, y } = lc.magicWindowDeltaEuler;
+  document.getElementById('cam').setAttribute('look-controls', 'magicWindowTrackingEnabled', false);
+  lc.yawObject.rotation.y += y;
+  lc.pitchObject.rotation.x = THREE.MathUtils.clamp(lc.pitchObject.rotation.x + x, -Math.PI / 2, Math.PI / 2);
+  motionOn = false;
+  vrBtn.setAttribute('aria-pressed', 'false');
+}
+
 vrBtn.addEventListener('click', async () => {
+  if (isPhone) { motionOn ? stopMotion() : startMotion(); return; }
   if (navigator.xr) {
     const supported = await navigator.xr.isSessionSupported('immersive-vr').catch(() => false);
     if (supported) {
